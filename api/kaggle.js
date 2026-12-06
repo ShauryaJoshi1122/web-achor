@@ -66,7 +66,7 @@ export default async function handler(req, res) {
   if (req.method !== "POST") return send(res, 405, { error: "Use POST." });
 
   const expected = process.env.EARTHIN_CONTROL_SECRET;
-  const supplied = (req.headers.authorization || "").replace(/^Bearer\\s+/i, "");
+  const supplied = (req.headers.authorization || "").replace(/^Bearer\s+/i, "");
   if (!expected || !supplied || supplied !== expected) {
     return send(res, 401, { error: "Earthin control password is missing or incorrect." });
   }
